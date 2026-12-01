@@ -249,7 +249,7 @@ Item {
             z:                          QGroundControl.zOrderTopMost
             vehicle:                    _activeVehicle
             geoFenceController:         _geoFenceController
-            visible: false
+            //visible: false // Descomentar quando quiser o aviso
         }
 
         // Botão e confirmação do RC Override, embaixo no centro. O tamanho padrão

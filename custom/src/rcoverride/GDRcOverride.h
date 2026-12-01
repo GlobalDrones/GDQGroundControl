@@ -33,10 +33,15 @@ public:
     /// (perda de comunicação). Vazio depois de um start() que ligou.
     Q_PROPERTY(QString  lastError   READ lastError  NOTIFY lastErrorChanged)
 
+
+    //status do RC Override, exclusivo do GD25 no momento (01/12/26)
+    Q_PROPERTY(int      status     READ status     NOTIFY statusChanged)
+
     static GDRcOverride*    instance        ();
     static void             registerQmlTypes();
 
     bool    available   () const;
+    int    status      () const;
     bool    running     () const { return _running; }
     QString lastError   () const { return _lastError; }
 
@@ -48,6 +53,7 @@ public:
 signals:
     void runningChanged     (bool running);
     void lastErrorChanged   ();
+    void statusChanged();
 
 private:
     explicit GDRcOverride(QObject* parent);
@@ -61,6 +67,8 @@ private:
     void _deleteWorker              ();
     void _setRunning                (bool running);
     void _setLastError              (const QString& error);
+
+    QMetaObject::Connection _statusConnection;
 
     QThread*                _thread             = nullptr;
     GDRcOverrideWorker*     _worker             = nullptr;

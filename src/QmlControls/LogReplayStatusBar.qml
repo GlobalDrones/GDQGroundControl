@@ -15,6 +15,15 @@ Rectangle {
     property var    _logReplayLink: null
 
     function pickLogFile() {
+        console.log("[GDGCS] telemetrySavePath:",
+                    QGroundControl.settingsManager.appSettings.telemetrySavePath)
+
+        console.log("[GDGCS] telemetryFileExtension:",
+                    QGroundControl.settingsManager.appSettings.telemetryFileExtension)
+
+        console.log("[GDGCS] activeVehicle:",
+                    globals.activeVehicle)
+
         if (globals.activeVehicle) {
             mainWindow.showMessageDialog(qsTr("Log Replay"), qsTr("You must close all connections prior to replaying a log."))
             return
@@ -27,7 +36,7 @@ Rectangle {
 
     QGCFileDialog {
         id:                 filePicker
-        title:              qsTr("Select Telemetery Log")
+        title:              qsTr("Select Telemetry Log")
         nameFilters:        [ qsTr("Telemetry Logs (*.%1)").arg(_logFileExtension), qsTr("All Files (*)") ]
         selectExisting:     true
         folder:             QGroundControl.settingsManager.appSettings.telemetrySavePath

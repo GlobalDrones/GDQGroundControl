@@ -10,11 +10,13 @@ import GD.RcOverride    1.0
 // O FlyView de cada produto posiciona o botão (anchors, z e, se quiser,
 // width/height). Nos produtos sem RC Override ele fica invisível: não ligue
 // visible por fora.
+
+
 Rectangle {
     id: root
 
     // Tamanho do GD25. O GD60 usa width: parent.width * 0.75
-    width:  parent ? parent.width * 0.15 : 0
+    width:  parent ? parent.width * 0.22 : 0
     height: parent ? parent.height * 0.1 : 0
 
     /// Tamanho da confirmação. Padrão: relativo ao item que contém o botão.
@@ -26,15 +28,39 @@ Rectangle {
 
     property bool _available: QGroundControl.corePlugin.gdRcOverride && GDRcOverride.available
 
-    visible:        _available
+    function overrideStatus() {
+        switch (GDRcOverride.status) {
+        case 1:
+            return "green"
+        case 0:
+        case -1:
+        default:
+            return overrideActive? "red" : "green"
+        }
+    }
+
+    function overrideStatus_text() {
+        switch (GDRcOverride.status) {
+        case 1:
+            return "RC Override ativo"
+        case 0:
+            return "RC Override inativo"
+        case -1:
+            return "RC Override desconhecido"
+        default:
+            return overrideActive? "Stop Override" : "Override RC"
+        }
+    }
+
+    visible: _available && QGroundControl.multiVehicleManager.activeVehicle !== null
     radius:         5
-    color:          overrideActive ? "red" : "green"
+    color:          overrideStatus()
     border.color:   "black"
     border.width:   1
 
     Text {
         anchors.centerIn:   parent
-        text:               overrideActive ? "Stop Override" : "Override RC"
+        text:               overrideStatus_text()
         color:              "white"
         font.bold:          true
     }

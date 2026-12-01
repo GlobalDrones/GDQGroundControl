@@ -247,12 +247,15 @@ QString AppSettings::parameterSavePath(void)
 
 QString AppSettings::telemetrySavePath(void)
 {
+#ifdef Q_OS_ANDROID
+    return QStringLiteral("/storage/emulated/0/QGroundControl Daily/Telemetry");
+#else
     QString path = savePath()->rawValue().toString();
     if (!path.isEmpty() && QDir(path).exists()) {
-        QDir dir(path);
-        return dir.filePath(telemetryDirectory);
+        return QDir(path).filePath(telemetryDirectory);
     }
     return QString();
+#endif
 }
 
 QString AppSettings::logSavePath(void)

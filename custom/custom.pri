@@ -17,6 +17,9 @@ isEmpty(GD_VARIANT) {
 
 # Uma pasta de build por variante. Reaproveitar a pasta de outra variante
 
+equals(GD_VARIANT, gd25) {
+    DEFINES += GD_VARIANT_GD25
+}
 
 GD_VARIANT_DIR = $$PWD/variants/$$GD_VARIANT
 

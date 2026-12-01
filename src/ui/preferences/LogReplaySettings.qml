@@ -38,10 +38,10 @@ RowLayout {
 
     QGCFileDialog {
         id:                 filePicker
-        title:              qsTr("Select Telemetery Log")
+        title:              qsTr("Select Telemetry Log")
         nameFilters:        [ qsTr("Telemetry Logs (*.%1)").arg(_logFileExtension), qsTr("All Files (*)") ]
         selectExisting:     true
-        folder:             QGroundControl.settingsManager.appSettings.telemetrySavePath
+        folder:             "/storage/emulated/0/QGroundControl Daily/Telemetry"
         onAcceptedForLoad: {
             logField.text = file
             close()

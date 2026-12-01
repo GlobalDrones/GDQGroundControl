@@ -52,6 +52,8 @@ GDRcOverride::GDRcOverride(QObject* parent)
     MultiVehicleManager* multiVehicleManager = qgcApp()->toolbox()->multiVehicleManager();
     connect(multiVehicleManager, &MultiVehicleManager::activeVehicleChanged, this, &GDRcOverride::_activeVehicleChanged);
     connect(multiVehicleManager, &MultiVehicleManager::vehicleRemoved,       this, &GDRcOverride::_vehicleRemoved);
+    // Conecta a Fact do veículo atualmente ativo para atualizar o status no QML
+    _activeVehicleChanged(multiVehicleManager->activeVehicle());
 
     // Ao fechar o app o veículo ainda existe: devolve os canais, pede ao UniRC7
     // o fim do envio e espera a thread
@@ -77,6 +79,36 @@ bool GDRcOverride::available() const
 #endif
 }
 
+int GDRcOverride::status() const
+{
+#ifdef GD_VARIANT_GD25
+    Vehicle* vehicle = qgcApp()->toolbox()->multiVehicleManager()->activeVehicle();
+
+    qDebug() << "[GDRcOverride::status] Active vehicle:" << vehicle;
+
+    if (!vehicle) {
+        qDebug() << "[GDRcOverride::status] No active vehicle. Returning -1";
+        return -1;
+    }
+
+    auto* fact = vehicle->gd60_ECU1_CTP1();
+
+    qDebug() << "[GDRcOverride::status] ECU1_CTP1 Fact:" << fact;
+
+    if (!fact) {
+        qDebug() << "[GDRcOverride::status] Fact is null. Returning -1";
+        return -1;
+    }
+
+    qDebug() << "[GDRcOverride::status] Raw value:" << fact->rawValue();
+    qDebug() << "[GDRcOverride::status] Converted value:" << fact->rawValue().toInt();
+
+    return fact->rawValue().toInt();
+#else
+    qDebug() << "[GDRcOverride::status] GD_VARIANT_GD25 not defined. Returning -99";
+    return 404;
+#endif
+}
 bool GDRcOverride::start()
 {
     if (!available()) {
@@ -173,7 +205,28 @@ void GDRcOverride::stop()
 
 void GDRcOverride::_activeVehicleChanged(Vehicle* vehicle)
 {
-    // A liberação vai para o veículo que estava em override, que continua existindo
+    // Remove a conexão com a Fact do veículo anterior
+    disconnect(_statusConnection);
+    _statusConnection = QMetaObject::Connection();
+
+    // Conecta a Fact do novo veículo
+    if (vehicle) {
+        Fact* fact = vehicle->gd60_ECU1_CTP1();
+
+        if (fact) {
+            _statusConnection = connect(
+                fact,
+                &Fact::rawValueChanged,
+                this,
+                &GDRcOverride::statusChanged
+                );
+        }
+    }
+
+    // Atualiza a interface mesmo se o veículo mudou, mas o valor não
+    emit statusChanged();
+
+    // Mantém o comportamento original do RC Override
     if (_running && vehicle != _vehicle) {
         stop();
     }

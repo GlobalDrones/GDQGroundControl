@@ -19,4 +19,7 @@ void gdHandleNamedValueFloat(Vehicle* vehicle, const mavlink_named_value_float_t
     } else if (namedValueIs(namedValueFloat, "NET_SCORE")) {
         vehicle->gd60_Sensor3()->setRawValue(value);
     }
+      else if (namedValueIs(namedValueFloat, "RCOV_STAT")) {
+        vehicle->gd60_ECU1_CTP1()->setRawValue(value);
+    }
 }
