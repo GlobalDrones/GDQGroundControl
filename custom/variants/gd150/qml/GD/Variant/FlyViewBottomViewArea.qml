@@ -35,8 +35,6 @@ Item {
     // Vazão (GPM)
     property real _gpm: 0
 
-
-    property string altLIDARText
     // Média de RPM por rotor: valor fixo, como no FlyView anterior. Só posiciona
     // os marcadores de média, que estão ocultos.
     property real medAceleracaoRotor1: 1500
@@ -120,19 +118,7 @@ Item {
         }
     }
 
-    Binding {
-        target: bottomDataArea
-        property: "altLIDARText"
-        value: {
-            if (!bottomDataArea._activeVehicle) return "Altitude LIDAR:"
-            if (bottomDataArea._activeVehicle.batteries.count <= 0) return "Altitude LIDAR:"
 
-            /*return "Altitude LIDAR: " +
-                       activeVehicle.rangeFinderDist.value.toFixed(1)+"m"*/
-            return "Altitude LIDAR: " +
-                      bottomDataArea._activeVehicle.rangeFinderDist.value.toFixed(1)+"m"
-        }
-    }
 
     // =========================================================
     // GPS
@@ -573,15 +559,5 @@ Item {
                 visible:        false
             }
         }
-    }
-
-    Text {
-        anchors.left: rotorsTempArea.right
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.margins: toolsMargin*2
-        text: altLIDARText
-        font.bold: true
-        font.pointSize: 14
-        color: "white"
     }
 }

@@ -114,6 +114,35 @@ Item {
         }
 
         //==============================================================
+        // ALT LIDAR
+        //==============================================================
+
+        Item {
+            width:  parent.width
+            height: root.sectionHeight
+
+            ColumnLayout {
+                anchors.fill: parent
+
+                Text {
+                    Layout.alignment:   Qt.AlignHCenter
+                    text:               "ALT. LIDAR"
+                    color:              "white"
+                    font.pointSize:     14
+                    font.bold:          true
+                }
+
+                Text {
+                    Layout.alignment:   Qt.AlignHCenter
+                    text:               activeVehicle ? activeVehicle.rangeFinderDist.value.toFixed(1) + " m" : "--"
+                    color:              "white"
+                    font.pointSize:     14
+                    font.bold:          true
+                }
+            }
+        }
+
+        //==============================================================
         // HOR SPEED (airSpeed; vermelho acima de 17 m/s)
         //==============================================================
 

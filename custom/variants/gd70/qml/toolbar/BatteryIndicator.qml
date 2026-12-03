@@ -116,7 +116,17 @@ Item {
                     }
                 }
                 fillMode:           Image.PreserveAspectFit
-                color:              "white"
+                color:{
+                    switch (battery.id.rawValue) {
+                    case 1: {
+                        if ((battery.voltage.rawValue) < 42) return "red"
+                        else if ((battery.voltage.rawValue) <= 47) return "yellow"
+                        else return "white"
+                    }
+                    default:
+                        return "white"
+                    }
+                }
             }
 
             QGCLabel {

@@ -510,7 +510,7 @@ Item {
                         text: altLIDARText
                         font.bold: true
                         font.pointSize: _dataBox._fontSize
-                        color: "white"
+                        color: activeVehicle.rangeFinderDist.value.toFixed(1) > 120? "red":"white"
                     }
                 }
 
